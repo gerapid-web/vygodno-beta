@@ -21,14 +21,27 @@ button{cursor:pointer;font:inherit}.price{font-weight:700;white-space:nowrap;col
 .storehead{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{font-size:11px;border-radius:20px;padding:4px 9px;background:var(--blue-soft);color:var(--blue-dark);font-weight:650}
 .notice{background:#f2f6ff;border:1px solid #dce7ff;padding:12px;border-radius:13px;color:#405575;font-size:13px;margin-top:13px}
 .add{display:flex;gap:8px;margin:14px 0 8px}.add input{min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;outline:none}
-.add input:focus{border-color:#8fb2ff;box-shadow:0 0 0 3px #2563eb18}.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:700}
+.add input:focus,.searchrow input:focus{border-color:#8fb2ff;box-shadow:0 0 0 3px #2563eb18}.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:700}
 .primary:active{background:var(--blue-dark)}footer{max-width:1020px;margin:0 auto;padding:0 16px 26px;color:var(--muted);font-size:12px}
-@media(max-width:720px){header{padding:23px 17px 28px}h1{font-size:27px}main{grid-template-columns:1fr;margin-top:14px;gap:13px}.card{padding:16px}.item{grid-template-columns:1fr auto}.item .price{grid-column:1}.qty{grid-column:2;grid-row:1}}
+.searchbox{margin:14px 0 18px;padding:14px;border:1px solid #dce7ff;background:#f8faff;border-radius:16px}
+.searchbox label{display:block;font-weight:700;margin-bottom:8px}
+.searchrow{display:flex;gap:8px}.searchrow input{min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;outline:none}
+.results{display:grid;gap:8px;margin-top:10px}.result{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.result strong{display:block;font-size:14px}.result small{display:block;color:var(--muted);font-size:12px}
+.result button{flex-shrink:0;border:0;border-radius:10px;background:var(--blue-soft);color:var(--blue-dark);padding:8px 10px;font-weight:700}
+.empty{font-size:13px;color:var(--muted);padding:8px 2px}
+@media(max-width:720px){header{padding:23px 17px 28px}h1{font-size:27px}main{grid-template-columns:1fr;margin-top:14px;gap:13px}.card{padding:16px}.item{grid-template-columns:1fr auto}.item .price{grid-column:1}.qty{grid-column:2;grid-row:1}.result{align-items:flex-start}}
 </style></head>
 <body>
 <header><div class="wrap"><h1>🛒 Выгодно</h1><p>Умная корзина. Честное сравнение. Покупки с выгодой.</p></div></header>
 <main>
 <section class="card">
+<h2>Найти товар</h2><div class="hint">Ищите по названию, бренду или фасовке. Выбирайте точное совпадение.</div>
+<div class="searchbox">
+<label for="catalogSearch">Поиск по каталогу</label>
+<div class="searchrow"><input id="catalogSearch" type="search" placeholder="Например, Макфа или молоко 1 л" autocomplete="off"></div>
+<div class="results" id="searchResults"><div class="empty">Начните вводить название товара.</div></div>
+</div>
 <h2>Моя корзина</h2><div class="hint">Ваш список покупок — без автоматических замен.</div>
 <div class="add"><input id="newItem" placeholder="Например, кофе 250 г"><button class="primary" id="addBtn">Добавить</button></div>
 <div class="items" id="items"></div>
@@ -42,21 +55,69 @@ button{cursor:pointer;font:inherit}.price{font-weight:700;white-space:nowrap;col
 <div class="notice" id="notice">Цены и наличие пока не подключены. Не показываем вымышленные суммы и не выдаём городскую цену за остаток в конкретном магазине.</div>
 </aside>
 </main>
-<footer>Выгодно — ранняя бета. Источник и дата обновления будут показаны рядом с каждой реальной ценой.</footer>
+<footer>Выгодно — ранняя бета. Каталог пока демонстрационный. Источник и дата обновления будут показаны рядом с каждой реальной ценой.</footer>
 <script>
 const initial=[
 ["Молоко 1 л","Любая марка"],["Хлеб белый",""],["Яйца 10 шт.",""],["Масло сливочное 180 г",""],["Сыр 200 г",""],["Куриное филе 1 кг",""],["Картофель 1 кг",""],["Помидоры 1 кг",""],["Огурцы 1 кг",""],["Бананы 1 кг",""],["Яблоки 1 кг",""],["Макароны 450 г","Макфа — точное совпадение"],["Рис 900 г",""],["Сахар 1 кг",""],["Чай 25 пакетиков",""]
 ].map((x,i)=>({id:i+1,name:x[0],detail:x[1],qty:1}));
+const catalog=[
+{name:"Макароны Макфа спагетти 450 г",brand:"Макфа",pack:"450 г",category:"Макароны"},
+{name:"Макароны Макфа перья 450 г",brand:"Макфа",pack:"450 г",category:"Макароны"},
+{name:"Макароны Макфа витки 450 г",brand:"Макфа",pack:"450 г",category:"Макароны"},
+{name:"Молоко Простоквашино 3,2% 1 л",brand:"Простоквашино",pack:"1 л",category:"Молоко"},
+{name:"Молоко Домик в деревне 2,5% 1 л",brand:"Домик в деревне",pack:"1 л",category:"Молоко"},
+{name:"Молоко 2,5% 1 л",brand:"Без предпочтения",pack:"1 л",category:"Молоко"},
+{name:"Яйца куриные С1 10 шт.",brand:"Разные марки",pack:"10 шт.",category:"Яйца"},
+{name:"Масло сливочное 82,5% 180 г",brand:"Разные марки",pack:"180 г",category:"Масло"},
+{name:"Сыр Российский 200 г",brand:"Разные марки",pack:"200 г",category:"Сыр"},
+{name:"Рис круглозёрный 900 г",brand:"Разные марки",pack:"900 г",category:"Крупы"},
+{name:"Сахар-песок 1 кг",brand:"Разные марки",pack:"1 кг",category:"Бакалея"},
+{name:"Чай чёрный 25 пакетиков",brand:"Разные марки",pack:"25 пакетиков",category:"Чай"}
+];
 let products=initial,mode="exact";const el=document.getElementById("items");
-function render(){el.innerHTML="";products.forEach(p=>{const d=document.createElement("div");d.className="item";
-const name=document.createElement("div");name.innerHTML="<strong></strong><small></small>";name.querySelector("strong").textContent=p.name;name.querySelector("small").textContent=p.detail||"Товар в списке";
-const qty=document.createElement("div");qty.className="qty";const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>{p.qty=Math.max(1,p.qty-1);render()};
-const count=document.createElement("b");count.textContent=p.qty;const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>{p.qty++;render()};
-const remove=document.createElement("button");remove.textContent="×";remove.title="Удалить";remove.onclick=()=>{products=products.filter(x=>x.id!==p.id);render()};
-qty.append(minus,count,plus,remove);const price=document.createElement("div");price.className="price";price.textContent="Цена пока не загружена";d.append(name,qty,price);el.append(d)});
-["p-total","m-total","v-total"].forEach(id=>document.getElementById(id).textContent="Нет подтверждённых данных");}
-document.getElementById("addBtn").onclick=()=>{const v=document.getElementById("newItem").value.trim();if(!v)return;products.push({id:Date.now(),name:v,detail:"Добавлено вручную",qty:1});document.getElementById("newItem").value="";render()};
+const searchInput=document.getElementById("catalogSearch"),searchResults=document.getElementById("searchResults");
+function renderSearch(){
+ const q=searchInput.value.trim().toLocaleLowerCase("ru");
+ if(!q){searchResults.innerHTML='<div class="empty">Начните вводить название товара.</div>';return}
+ const found=catalog.filter(p=>(p.name+" "+p.brand+" "+p.pack+" "+p.category).toLocaleLowerCase("ru").includes(q)).slice(0,8);
+ searchResults.innerHTML="";
+ if(!found.length){searchResults.innerHTML='<div class="empty">В тестовом каталоге совпадений нет. Можно добавить товар вручную ниже.</div>';return}
+ found.forEach(p=>{
+  const row=document.createElement("div");row.className="result";
+  const info=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
+  strong.textContent=p.name;small.textContent="Бренд: "+p.brand+" · Фасовка: "+p.pack;info.append(strong,small);
+  const btn=document.createElement("button");btn.type="button";btn.textContent="В корзину";
+  btn.onclick=()=>{const existing=products.find(x=>x.name===p.name);if(existing)existing.qty++;else products.push({id:Date.now(),name:p.name,detail:"Бренд: "+p.brand+" · Фасовка: "+p.pack,qty:1});render();btn.textContent="Добавлено ✓";};
+  row.append(info,btn);searchResults.append(row);
+ });
+}
+function render(){
+ el.innerHTML="";
+ products.forEach(p=>{
+  const d=document.createElement("div");d.className="item";
+  const name=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
+  strong.textContent=p.name;small.textContent=p.detail||"Товар в списке";name.append(strong,small);
+  const qty=document.createElement("div");qty.className="qty";
+  const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>{p.qty=Math.max(1,p.qty-1);render()};
+  const count=document.createElement("b");count.textContent=p.qty;
+  const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>{p.qty++;render()};
+  const remove=document.createElement("button");remove.textContent="×";remove.title="Удалить";remove.onclick=()=>{products=products.filter(x=>x.id!==p.id);render()};
+  qty.append(minus,count,plus,remove);
+  const price=document.createElement("div");price.className="price";price.textContent="Цена пока не загружена";
+  d.append(name,qty,price);el.append(d);
+ });
+ ["p-total","m-total","v-total"].forEach(id=>document.getElementById(id).textContent="Нет подтверждённых данных");
+}
+document.getElementById("addBtn").onclick=()=>{
+ const v=document.getElementById("newItem").value.trim();if(!v)return;
+ products.push({id:Date.now(),name:v,detail:"Добавлено вручную",qty:1});
+ document.getElementById("newItem").value="";render();
+};
 document.getElementById("newItem").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("addBtn").click()});
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;document.getElementById("notice").textContent=mode==="exact"?"Точный режим: ищем выбранные марки и фасовки. Автоматические замены не подставляются.":"Режим замен: аналоги будут показаны отдельно и только после согласия покупателя."});
+searchInput.addEventListener("input",renderSearch);
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;
+ document.getElementById("notice").textContent=mode==="exact"?"Точный режим: ищем выбранные марки и фасовки. Автоматические замены не подставляются.":"Режим замен: аналоги будут показаны отдельно и только после согласия покупателя.";
+});
 render();
 </script></body></html>
