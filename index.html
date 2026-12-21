@@ -4,66 +4,59 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Выгодно — умная продуктовая корзина</title>
 <style>
-:root{--green:#16834b;--dark:#173b2a;--bg:#f4f7f4;--muted:#66736b;--line:#e1e9e3}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17231b}
-header{background:linear-gradient(120deg,#145d38,#22975b);color:white;padding:25px 18px 30px}
-.wrap{max-width:980px;margin:auto}h1{font-size:30px;margin:0 0 5px}header p{margin:0;opacity:.9}
-main{max-width:980px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 4px 18px #183d2510}
-h2{font-size:19px;margin:0 0 13px}.hint{font-size:13px;color:var(--muted)}
-.items{display:grid;gap:8px}.item{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px}
-.item small{display:block;color:var(--muted)}.qty{display:flex;align-items:center;gap:7px}.qty button,.pill{border:1px solid var(--line);background:#f8faf8;border-radius:9px;padding:6px 10px}
-button{cursor:pointer;font:inherit}.price{font-weight:700;white-space:nowrap}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}
-.tab{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:white}.tab.active{background:#e8f5ed;border-color:#a6d7b8;color:var(--dark);font-weight:650}
-.total{font-size:29px;font-weight:800;color:var(--dark)}.store{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0}
-.storehead{display:flex;justify-content:space-between;gap:8px}.tag{font-size:12px;border-radius:20px;padding:3px 8px;background:#edf5ef;color:#24623d}
-.notice{background:#fff8e8;border:1px solid #f1dfb8;padding:11px;border-radius:12px;color:#74551a;font-size:13px;margin-top:12px}
-.add{display:flex;gap:8px;margin:12px 0}.add input{min-width:0;flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}
-.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:10px 14px;font-weight:650}
-footer{max-width:980px;margin:0 auto;padding:0 16px 25px;color:var(--muted);font-size:12px}
-@media(max-width:720px){main{grid-template-columns:1fr}.item{grid-template-columns:1fr auto}.item .price{grid-column:1}.qty{grid-column:2;grid-row:1}}
+:root{--blue:#2563eb;--blue-dark:#1746a2;--blue-soft:#eaf1ff;--ink:#17243b;--muted:#718096;--bg:#f4f7fc;--line:#e4eaf3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:linear-gradient(125deg,#1746a2,#3984f6);color:#fff;padding:27px 18px 34px}.wrap{max-width:1020px;margin:auto}
+h1{font-size:30px;letter-spacing:-.7px;margin:0 0 5px}header p{margin:0;opacity:.92}
+main{max-width:1020px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 26px #18345b0a}
+h2{font-size:19px;letter-spacing:-.25px;margin:0 0 5px}.hint{font-size:13px;color:var(--muted)}
+.items{display:grid;gap:9px;margin-top:14px}.item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.item small{display:block;color:var(--muted);margin-top:2px}.qty{display:flex;align-items:center;gap:7px}
+.qty button{width:32px;height:32px;border:1px solid var(--line);background:#f7f9fd;border-radius:10px;color:var(--blue);font-weight:700}
+button{cursor:pointer;font:inherit}.price{font-weight:700;white-space:nowrap;color:var(--muted);font-size:13px;grid-column:1}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tab{border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#fff;color:#52627a}
+.tab.active{background:var(--blue-soft);border-color:#b9ceff;color:var(--blue-dark);font-weight:700}
+.total{font-size:23px;font-weight:800;color:var(--ink);margin-top:5px}.store{border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0;background:#fff}
+.storehead{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{font-size:11px;border-radius:20px;padding:4px 9px;background:var(--blue-soft);color:var(--blue-dark);font-weight:650}
+.notice{background:#f2f6ff;border:1px solid #dce7ff;padding:12px;border-radius:13px;color:#405575;font-size:13px;margin-top:13px}
+.add{display:flex;gap:8px;margin:14px 0 8px}.add input{min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;outline:none}
+.add input:focus{border-color:#8fb2ff;box-shadow:0 0 0 3px #2563eb18}.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:700}
+.primary:active{background:var(--blue-dark)}footer{max-width:1020px;margin:0 auto;padding:0 16px 26px;color:var(--muted);font-size:12px}
+@media(max-width:720px){header{padding:23px 17px 28px}h1{font-size:27px}main{grid-template-columns:1fr;margin-top:14px;gap:13px}.card{padding:16px}.item{grid-template-columns:1fr auto}.item .price{grid-column:1}.qty{grid-column:2;grid-row:1}}
 </style></head>
 <body>
-<header><div class="wrap"><h1>🛒 Выгодно</h1><p>Соберите свою корзину и сравните варианты покупки</p></div></header>
+<header><div class="wrap"><h1>🛒 Выгодно</h1><p>Умная корзина. Честное сравнение. Покупки с выгодой.</p></div></header>
 <main>
 <section class="card">
-<h2>Моя корзина</h2>
-<div class="hint">Демонстрационная корзина. Можно менять количество и добавлять свои товары.</div>
+<h2>Моя корзина</h2><div class="hint">Ваш список покупок — без автоматических замен.</div>
 <div class="add"><input id="newItem" placeholder="Например, кофе 250 г"><button class="primary" id="addBtn">Добавить</button></div>
 <div class="items" id="items"></div>
 </section>
 <aside class="card">
-<h2>Сравнение магазинов</h2>
+<h2>Сравнение магазинов</h2><div class="hint">Сравниваем только подтверждённые данные.</div>
 <div class="tabs"><button class="tab active" data-mode="exact">Точные товары</button><button class="tab" data-mode="alternatives">С заменами</button></div>
-<div class="store"><div class="storehead"><strong>Пятёрочка</strong><span class="tag">пример</span></div><div class="total" id="p-total">—</div><div class="hint">Иллюстративная сумма, не актуальный чек</div></div>
-<div class="store"><div class="storehead"><strong>Магнит</strong><span class="tag">пример</span></div><div class="total" id="m-total">—</div><div class="hint">Иллюстративная сумма, не актуальный чек</div></div>
-<div class="store"><div class="storehead"><strong>ВкусВилл</strong><span class="tag">пример</span></div><div class="total" id="v-total">—</div><div class="hint">Иллюстративная сумма, не актуальный чек</div></div>
-<div class="notice">Важно: цены и наличие пока демонстрационные. Приложение не подтверждает остатки в конкретном филиале. В рабочей версии здесь будут источник цены, дата обновления, цена по карте и расстояние до магазина.</div>
+<div class="store"><div class="storehead"><strong>Пятёрочка</strong><span class="tag">Ожидаем цены</span></div><div class="total" id="p-total">—</div><div class="hint">Нет подтверждённых данных</div></div>
+<div class="store"><div class="storehead"><strong>Магнит</strong><span class="tag">Ожидаем цены</span></div><div class="total" id="m-total">—</div><div class="hint">Нет подтверждённых данных</div></div>
+<div class="store"><div class="storehead"><strong>ВкусВилл</strong><span class="tag">Ожидаем цены</span></div><div class="total" id="v-total">—</div><div class="hint">Нет подтверждённых данных</div></div>
+<div class="notice" id="notice">Цены и наличие пока не подключены. Не показываем вымышленные суммы и не выдаём городскую цену за остаток в конкретном магазине.</div>
 </aside>
 </main>
-<footer>Выгодно — ранняя бета. Цены в этой демонстрации вымышлены и не предназначены для принятия покупательских решений.</footer>
+<footer>Выгодно — ранняя бета. Источник и дата обновления будут показаны рядом с каждой реальной ценой.</footer>
 <script>
 const initial=[
 ["Молоко 1 л","Любая марка"],["Хлеб белый",""],["Яйца 10 шт.",""],["Масло сливочное 180 г",""],["Сыр 200 г",""],["Куриное филе 1 кг",""],["Картофель 1 кг",""],["Помидоры 1 кг",""],["Огурцы 1 кг",""],["Бананы 1 кг",""],["Яблоки 1 кг",""],["Макароны 450 г","Макфа — точное совпадение"],["Рис 900 г",""],["Сахар 1 кг",""],["Чай 25 пакетиков",""]
 ].map((x,i)=>({id:i+1,name:x[0],detail:x[1],qty:1}));
-let products=initial,mode="exact";
-const el=document.getElementById("items");
-function render(){
- el.innerHTML="";
- products.forEach(p=>{const d=document.createElement("div");d.className="item";
- const name=document.createElement("div");name.innerHTML="<strong></strong><small></small>";name.querySelector("strong").textContent=p.name;name.querySelector("small").textContent=p.detail||"Товар в списке";
- const qty=document.createElement("div");qty.className="qty";
- const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>{p.qty=Math.max(1,p.qty-1);render()};
- const count=document.createElement("b");count.textContent=p.qty;
- const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>{p.qty++;render()};
- const remove=document.createElement("button");remove.textContent="×";remove.title="Удалить";remove.onclick=()=>{products=products.filter(x=>x.id!==p.id);render()};
- qty.append(minus,count,plus,remove);const price=document.createElement("div");price.className="price";price.textContent="В поиске";
- d.append(name,qty,price);el.append(d)});
- // Prices are intentionally not fabricated: totals remain unavailable until connected to a data source.
- ["p-total","m-total","v-total"].forEach(id=>document.getElementById(id).textContent="Нет подтверждённых данных");
-}
+let products=initial,mode="exact";const el=document.getElementById("items");
+function render(){el.innerHTML="";products.forEach(p=>{const d=document.createElement("div");d.className="item";
+const name=document.createElement("div");name.innerHTML="<strong></strong><small></small>";name.querySelector("strong").textContent=p.name;name.querySelector("small").textContent=p.detail||"Товар в списке";
+const qty=document.createElement("div");qty.className="qty";const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>{p.qty=Math.max(1,p.qty-1);render()};
+const count=document.createElement("b");count.textContent=p.qty;const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>{p.qty++;render()};
+const remove=document.createElement("button");remove.textContent="×";remove.title="Удалить";remove.onclick=()=>{products=products.filter(x=>x.id!==p.id);render()};
+qty.append(minus,count,plus,remove);const price=document.createElement("div");price.className="price";price.textContent="Цена пока не загружена";d.append(name,qty,price);el.append(d)});
+["p-total","m-total","v-total"].forEach(id=>document.getElementById(id).textContent="Нет подтверждённых данных");}
 document.getElementById("addBtn").onclick=()=>{const v=document.getElementById("newItem").value.trim();if(!v)return;products.push({id:Date.now(),name:v,detail:"Добавлено вручную",qty:1});document.getElementById("newItem").value="";render()};
 document.getElementById("newItem").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("addBtn").click()});
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;document.querySelector(".notice").textContent=mode==="exact"?"Точный режим: ищем выбранные марки и фасовки. Автоматические замены не подставляются. Цены и наличие пока демонстрационные.":"Режим замен: аналоги будут показаны отдельно и только после согласия покупателя. Цены и наличие пока демонстрационные."});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;document.getElementById("notice").textContent=mode==="exact"?"Точный режим: ищем выбранные марки и фасовки. Автоматические замены не подставляются.":"Режим замен: аналоги будут показаны отдельно и только после согласия покупателя."});
 render();
 </script></body></html>
