@@ -2,122 +2,52 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Выгодно — умная продуктовая корзина</title>
+<title>Выгодно — каталог товаров</title>
 <style>
-:root{--blue:#2563eb;--blue-dark:#1746a2;--blue-soft:#eaf1ff;--ink:#17243b;--muted:#718096;--bg:#f4f7fc;--line:#e4eaf3;--white:#fff}
+:root{--blue:#2563eb;--ink:#17243b;--muted:#718096;--bg:#f4f7fc;--line:#e4eaf3}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
-header{background:linear-gradient(125deg,#1746a2,#3984f6);color:#fff;padding:27px 18px 34px}.wrap{max-width:1020px;margin:auto}
-h1{font-size:30px;letter-spacing:-.7px;margin:0 0 5px}header p{margin:0;opacity:.92}
-main{max-width:1020px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
-.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 26px #18345b0a}
-h2{font-size:19px;letter-spacing:-.25px;margin:0 0 5px}.hint{font-size:13px;color:var(--muted)}
-.items{display:grid;gap:9px;margin-top:14px}.item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.item small{display:block;color:var(--muted);margin-top:2px}.qty{display:flex;align-items:center;gap:7px}
-.qty button{width:32px;height:32px;border:1px solid var(--line);background:#f7f9fd;border-radius:10px;color:var(--blue);font-weight:700}
-button{cursor:pointer;font:inherit}.price{font-weight:700;white-space:nowrap;color:var(--muted);font-size:13px;grid-column:1}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tab{border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#fff;color:#52627a}
-.tab.active{background:var(--blue-soft);border-color:#b9ceff;color:var(--blue-dark);font-weight:700}
-.total{font-size:23px;font-weight:800;color:var(--ink);margin-top:5px}.store{border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0;background:#fff}
-.storehead{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{font-size:11px;border-radius:20px;padding:4px 9px;background:var(--blue-soft);color:var(--blue-dark);font-weight:650}
-.notice{background:#f2f6ff;border:1px solid #dce7ff;padding:12px;border-radius:13px;color:#405575;font-size:13px;margin-top:13px}
-.add{display:flex;gap:8px;margin:14px 0 8px}.add input{min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;outline:none}
-.add input:focus,.searchrow input:focus{border-color:#8fb2ff;box-shadow:0 0 0 3px #2563eb18}.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:700}
-.primary:active{background:var(--blue-dark)}footer{max-width:1020px;margin:0 auto;padding:0 16px 26px;color:var(--muted);font-size:12px}
-.searchbox{margin:14px 0 18px;padding:14px;border:1px solid #dce7ff;background:#f8faff;border-radius:16px}
-.searchbox label{display:block;font-weight:700;margin-bottom:8px}
-.searchrow{display:flex;gap:8px}.searchrow input{min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;outline:none}
-.results{display:grid;gap:8px;margin-top:10px}.result{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
-.result strong{display:block;font-size:14px}.result small{display:block;color:var(--muted);font-size:12px}
-.result button{flex-shrink:0;border:0;border-radius:10px;background:var(--blue-soft);color:var(--blue-dark);padding:8px 10px;font-weight:700}
-.empty{font-size:13px;color:var(--muted);padding:8px 2px}
-@media(max-width:720px){header{padding:23px 17px 28px}h1{font-size:27px}main{grid-template-columns:1fr;margin-top:14px;gap:13px}.card{padding:16px}.item{grid-template-columns:1fr auto}.item .price{grid-column:1}.qty{grid-column:2;grid-row:1}.result{align-items:flex-start}}
+header{background:linear-gradient(125deg,#1746a2,#3984f6);color:white;padding:25px 18px}header,.wrap{max-width:100%}h1{max-width:980px;margin:auto;font-size:28px}header p{max-width:980px;margin:4px auto 0;opacity:.9}
+main{max-width:980px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:1.15fr .85fr;gap:15px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 8px 26px #18345b0a}
+h2{font-size:19px;margin:0 0 4px}.hint{font-size:13px;color:var(--muted)}
+.searchbox{margin:13px 0 18px;padding:13px;background:#f8faff;border:1px solid #dce7ff;border-radius:15px}.searchbox label{display:block;font-weight:700;margin-bottom:7px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font:inherit;min-width:0}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.filter{border:1px solid var(--line);border-radius:20px;padding:6px 10px;background:white;color:#52627a;font-size:12px}.filter.active{background:#eaf1ff;border-color:#b9ceff;color:#1746a2;font-weight:700}
+.results,.items{display:grid;gap:9px;margin-top:12px}.product,.item{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:14px;padding:10px;background:white}.product .pic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#edf3ff;font-size:25px;flex:none}.product .meta,.item .meta{flex:1;min-width:0}.product strong,.item strong{display:block;font-size:14px}.product small,.item small{display:block;color:var(--muted);font-size:12px}
+button{cursor:pointer;font:inherit}.addbtn,.primary{border:0;border-radius:10px;background:var(--blue);color:white;padding:8px 11px;font-weight:700;font-size:13px;flex:none}.add{display:flex;gap:8px;margin:12px 0}.add input{flex:1}.qty{display:flex;align-items:center;gap:6px}.qty button{width:29px;height:29px;border:1px solid var(--line);border-radius:9px;background:#f7f9fd;color:var(--blue);font-weight:700}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line);border-radius:20px;padding:7px 11px;background:white;color:#52627a;font-size:13px}.tab.active{background:#eaf1ff;border-color:#b9ceff;color:#1746a2;font-weight:700}
+.store{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}.storehead{display:flex;justify-content:space-between;gap:8px}.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#eaf1ff;color:#1746a2}.total{font-weight:800;font-size:18px;margin-top:7px}.notice{margin-top:12px;padding:11px;border-radius:12px;background:#f2f6ff;color:#405575;font-size:13px}
+footer{max-width:980px;margin:auto;padding:0 15px 25px;color:var(--muted);font-size:12px}
+@media(max-width:720px){main{grid-template-columns:1fr;margin-top:13px}.card{padding:14px}h1{font-size:25px}.product{align-items:flex-start}.addbtn{padding:8px}}
 </style></head>
 <body>
-<header><div class="wrap"><h1>🛒 Выгодно</h1><p>Умная корзина. Честное сравнение. Покупки с выгодой.</p></div></header>
+<header><h1>🛒 Выгодно</h1><p style="max-width:980px;margin:4px auto 0;padding:0 18px">Умная корзина. Честное сравнение. Покупки с выгодой.</p></header>
 <main>
 <section class="card">
-<h2>Найти товар</h2><div class="hint">Ищите по названию, бренду или фасовке. Выбирайте точное совпадение.</div>
-<div class="searchbox">
-<label for="catalogSearch">Поиск по каталогу</label>
-<div class="searchrow"><input id="catalogSearch" type="search" placeholder="Например, Макфа или молоко 1 л" autocomplete="off"></div>
-<div class="results" id="searchResults"><div class="empty">Начните вводить название товара.</div></div>
-</div>
-<h2>Моя корзина</h2><div class="hint">Ваш список покупок — без автоматических замен.</div>
-<div class="add"><input id="newItem" placeholder="Например, кофе 250 г"><button class="primary" id="addBtn">Добавить</button></div>
-<div class="items" id="items"></div>
+<h2>Найти товар</h2><div class="hint">По названию, бренду, фасовке или категории.</div>
+<div class="searchbox"><label for="q">Поиск по каталогу</label><input id="q" type="search" placeholder="Например, Макфа 450 г">
+<div class="filters" id="filters"></div><div class="results" id="results"><div class="hint">Начните вводить название или выберите категорию.</div></div></div>
+<h2>Моя корзина</h2><div class="hint">Точные товары — без автоматических замен.</div>
+<div class="add"><input id="manual" placeholder="Добавить свой товар"><button class="primary" id="add">Добавить</button></div><div class="items" id="items"></div>
 </section>
-<aside class="card">
-<h2>Сравнение магазинов</h2><div class="hint">Сравниваем только подтверждённые данные.</div>
+<aside class="card"><h2>Сравнение магазинов</h2><div class="hint">Показываем только подтверждённые цены и наличие.</div>
 <div class="tabs"><button class="tab active" data-mode="exact">Точные товары</button><button class="tab" data-mode="alternatives">С заменами</button></div>
-<div class="store"><div class="storehead"><strong>Пятёрочка</strong><span class="tag">Ожидаем цены</span></div><div class="total" id="p-total">—</div><div class="hint">Нет подтверждённых данных</div></div>
-<div class="store"><div class="storehead"><strong>Магнит</strong><span class="tag">Ожидаем цены</span></div><div class="total" id="m-total">—</div><div class="hint">Нет подтверждённых данных</div></div>
-<div class="store"><div class="storehead"><strong>ВкусВилл</strong><span class="tag">Ожидаем цены</span></div><div class="total" id="v-total">—</div><div class="hint">Нет подтверждённых данных</div></div>
-<div class="notice" id="notice">Цены и наличие пока не подключены. Не показываем вымышленные суммы и не выдаём городскую цену за остаток в конкретном магазине.</div>
-</aside>
-</main>
-<footer>Выгодно — ранняя бета. Каталог пока демонстрационный. Источник и дата обновления будут показаны рядом с каждой реальной ценой.</footer>
+<div class="store"><div class="storehead"><b>Пятёрочка</b><span class="tag">Ожидаем цены</span></div><div class="total">Нет подтверждённых данных</div></div>
+<div class="store"><div class="storehead"><b>Магнит</b><span class="tag">Ожидаем цены</span></div><div class="total">Нет подтверждённых данных</div></div>
+<div class="store"><div class="storehead"><b>ВкусВилл</b><span class="tag">Ожидаем цены</span></div><div class="total">Нет подтверждённых данных</div></div>
+<div class="notice" id="notice">Цены и наличие пока не подключены. Не показываем вымышленные суммы.</div></aside>
+</main><footer>Ранняя бета. Каталог демонстрационный; изображения обозначают категории, а не конкретные упаковки товаров.</footer>
 <script>
-const initial=[
-["Молоко 1 л","Любая марка"],["Хлеб белый",""],["Яйца 10 шт.",""],["Масло сливочное 180 г",""],["Сыр 200 г",""],["Куриное филе 1 кг",""],["Картофель 1 кг",""],["Помидоры 1 кг",""],["Огурцы 1 кг",""],["Бананы 1 кг",""],["Яблоки 1 кг",""],["Макароны 450 г","Макфа — точное совпадение"],["Рис 900 г",""],["Сахар 1 кг",""],["Чай 25 пакетиков",""]
-].map((x,i)=>({id:i+1,name:x[0],detail:x[1],qty:1}));
 const catalog=[
-{name:"Макароны Макфа спагетти 450 г",brand:"Макфа",pack:"450 г",category:"Макароны"},
-{name:"Макароны Макфа перья 450 г",brand:"Макфа",pack:"450 г",category:"Макароны"},
-{name:"Макароны Макфа витки 450 г",brand:"Макфа",pack:"450 г",category:"Макароны"},
-{name:"Молоко Простоквашино 3,2% 1 л",brand:"Простоквашино",pack:"1 л",category:"Молоко"},
-{name:"Молоко Домик в деревне 2,5% 1 л",brand:"Домик в деревне",pack:"1 л",category:"Молоко"},
-{name:"Молоко 2,5% 1 л",brand:"Без предпочтения",pack:"1 л",category:"Молоко"},
-{name:"Яйца куриные С1 10 шт.",brand:"Разные марки",pack:"10 шт.",category:"Яйца"},
-{name:"Масло сливочное 82,5% 180 г",brand:"Разные марки",pack:"180 г",category:"Масло"},
-{name:"Сыр Российский 200 г",brand:"Разные марки",pack:"200 г",category:"Сыр"},
-{name:"Рис круглозёрный 900 г",brand:"Разные марки",pack:"900 г",category:"Крупы"},
-{name:"Сахар-песок 1 кг",brand:"Разные марки",pack:"1 кг",category:"Бакалея"},
-{name:"Чай чёрный 25 пакетиков",brand:"Разные марки",pack:"25 пакетиков",category:"Чай"}
-];
-let products=initial,mode="exact";const el=document.getElementById("items");
-const searchInput=document.getElementById("catalogSearch"),searchResults=document.getElementById("searchResults");
-function renderSearch(){
- const q=searchInput.value.trim().toLocaleLowerCase("ru");
- if(!q){searchResults.innerHTML='<div class="empty">Начните вводить название товара.</div>';return}
- const found=catalog.filter(p=>(p.name+" "+p.brand+" "+p.pack+" "+p.category).toLocaleLowerCase("ru").includes(q)).slice(0,8);
- searchResults.innerHTML="";
- if(!found.length){searchResults.innerHTML='<div class="empty">В тестовом каталоге совпадений нет. Можно добавить товар вручную ниже.</div>';return}
- found.forEach(p=>{
-  const row=document.createElement("div");row.className="result";
-  const info=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
-  strong.textContent=p.name;small.textContent="Бренд: "+p.brand+" · Фасовка: "+p.pack;info.append(strong,small);
-  const btn=document.createElement("button");btn.type="button";btn.textContent="В корзину";
-  btn.onclick=()=>{const existing=products.find(x=>x.name===p.name);if(existing)existing.qty++;else products.push({id:Date.now(),name:p.name,detail:"Бренд: "+p.brand+" · Фасовка: "+p.pack,qty:1});render();btn.textContent="Добавлено ✓";};
-  row.append(info,btn);searchResults.append(row);
- });
-}
-function render(){
- el.innerHTML="";
- products.forEach(p=>{
-  const d=document.createElement("div");d.className="item";
-  const name=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
-  strong.textContent=p.name;small.textContent=p.detail||"Товар в списке";name.append(strong,small);
-  const qty=document.createElement("div");qty.className="qty";
-  const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>{p.qty=Math.max(1,p.qty-1);render()};
-  const count=document.createElement("b");count.textContent=p.qty;
-  const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>{p.qty++;render()};
-  const remove=document.createElement("button");remove.textContent="×";remove.title="Удалить";remove.onclick=()=>{products=products.filter(x=>x.id!==p.id);render()};
-  qty.append(minus,count,plus,remove);
-  const price=document.createElement("div");price.className="price";price.textContent="Цена пока не загружена";
-  d.append(name,qty,price);el.append(d);
- });
- ["p-total","m-total","v-total"].forEach(id=>document.getElementById(id).textContent="Нет подтверждённых данных");
-}
-document.getElementById("addBtn").onclick=()=>{
- const v=document.getElementById("newItem").value.trim();if(!v)return;
- products.push({id:Date.now(),name:v,detail:"Добавлено вручную",qty:1});
- document.getElementById("newItem").value="";render();
-};
-document.getElementById("newItem").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("addBtn").click()});
-searchInput.addEventListener("input",renderSearch);
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;
- document.getElementById("notice").textContent=mode==="exact"?"Точный режим: ищем выбранные марки и фасовки. Автоматические замены не подставляются.":"Режим замен: аналоги будут показаны отдельно и только после согласия покупателя.";
-});
-render();
+["Макароны Макфа спагетти 450 г","Макфа","450 г","Макароны","🍝"],["Макароны Макфа перья 450 г","Макфа","450 г","Макароны","🍝"],["Макароны Макфа витки 450 г","Макфа","450 г","Макароны","🍝"],
+["Молоко Простоквашино 3,2% 1 л","Простоквашино","1 л","Молоко","🥛"],["Молоко Домик в деревне 2,5% 1 л","Домик в деревне","1 л","Молоко","🥛"],["Молоко 2,5% 1 л","Без предпочтения","1 л","Молоко","🥛"],
+["Яйца куриные С1 10 шт.","Разные марки","10 шт.","Яйца","🥚"],["Масло сливочное 82,5% 180 г","Разные марки","180 г","Масло","🧈"],["Сыр Российский 200 г","Разные марки","200 г","Сыр","🧀"],["Рис круглозёрный 900 г","Разные марки","900 г","Крупы","🍚"],["Сахар-песок 1 кг","Разные марки","1 кг","Бакалея","🍬"],["Чай чёрный 25 пакетиков","Разные марки","25 пакетиков","Чай","🍵"]];
+let basket=[["Молоко 1 л","Любая марка"],["Хлеб белый",""],["Яйца 10 шт.",""],["Масло сливочное 180 г",""],["Сыр 200 г",""],["Куриное филе 1 кг",""],["Картофель 1 кг",""],["Помидоры 1 кг",""],["Огурцы 1 кг",""],["Бананы 1 кг",""],["Яблоки 1 кг",""],["Макароны 450 г","Макфа — точное совпадение"],["Рис 900 г",""],["Сахар 1 кг",""],["Чай 25 пакетиков",""]].map((x,i)=>({id:i,name:x[0],detail:x[1],qty:1}));
+let category="Все";const q=document.getElementById("q"),results=document.getElementById("results");
+const cats=["Все",...new Set(catalog.map(x=>x[3]))];
+function drawFilters(){document.getElementById("filters").innerHTML="";cats.forEach(c=>{let b=document.createElement("button");b.className="filter"+(category===c?" active":"");b.textContent=c;b.onclick=()=>{category=c;drawFilters();drawResults()};document.getElementById("filters").append(b)})}
+function drawResults(){let term=q.value.trim().toLocaleLowerCase("ru");let found=catalog.filter(p=>(category==="Все"||p[3]===category)&&(!term||p.join(" ").toLocaleLowerCase("ru").includes(term)));results.innerHTML="";if(!found.length){results.innerHTML='<div class="hint">Совпадений нет. Можно добавить товар вручную.</div>';return}found.forEach(p=>{let row=document.createElement("div");row.className="product";row.innerHTML='<div class="pic">'+p[4]+'</div><div class="meta"><strong></strong><small></small></div><button class="addbtn">В корзину</button>';row.querySelector("strong").textContent=p[0];row.querySelector("small").textContent="Бренд: "+p[1]+" · Фасовка: "+p[2]+" · "+p[3];row.querySelector("button").onclick=()=>{let old=basket.find(x=>x.name===p[0]);if(old)old.qty++;else basket.push({id:Date.now(),name:p[0],detail:"Бренд: "+p[1]+" · "+p[2],qty:1});drawBasket();};results.append(row)})}
+function drawBasket(){let root=document.getElementById("items");root.innerHTML="";basket.forEach(p=>{let row=document.createElement("div");row.className="item";let meta=document.createElement("div");meta.className="meta";let strong=document.createElement("strong"),small=document.createElement("small");strong.textContent=p.name;small.textContent=p.detail||"Товар в списке";meta.append(strong,small);let controls=document.createElement("div");controls.className="qty";let minus=document.createElement("button"),num=document.createElement("b"),plus=document.createElement("button"),del=document.createElement("button");minus.textContent="−";num.textContent=p.qty;plus.textContent="+";del.textContent="×";minus.onclick=()=>{p.qty=Math.max(1,p.qty-1);drawBasket()};plus.onclick=()=>{p.qty++;drawBasket()};del.onclick=()=>{basket=basket.filter(x=>x.id!==p.id);drawBasket()};controls.append(minus,num,plus,del);row.append(meta,controls);root.append(row)})}
+q.addEventListener("input",drawResults);document.getElementById("add").onclick=()=>{let v=document.getElementById("manual").value.trim();if(v){basket.push({id:Date.now(),name:v,detail:"Добавлено вручную",qty:1});document.getElementById("manual").value="";drawBasket()}};
+document.getElementById("manual").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("add").click()});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("notice").textContent=b.dataset.mode==="exact"?"Точный режим: ищем выбранные марки и фасовки. Замены не подставляются.":"Аналоги будут показаны отдельно и только после вашего согласия."});
+drawFilters();drawResults();drawBasket();
 </script></body></html>
