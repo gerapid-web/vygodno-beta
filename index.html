@@ -1,22 +1,74 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Выгодно — товары с фотографиями</title>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Выгодно — каталог продуктов</title>
 <style>
-:root{--blue:#2563eb;--ink:#17243b;--muted:#718096;--bg:#f4f7fc;--line:#e4eaf3}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}header{background:linear-gradient(125deg,#1746a2,#3984f6);color:#fff;padding:24px 18px}header h1,header p{max-width:1000px;margin-left:auto;margin-right:auto}header h1{font-size:28px;margin-top:0;margin-bottom:3px}header p{margin-top:0;opacity:.92}main{max-width:1000px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:1.2fr .8fr;gap:15px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 8px 26px #18345b0a}h2{font-size:19px;margin:0 0 4px}.hint{font-size:13px;color:var(--muted)}.searchbox{margin:13px 0 18px;padding:13px;background:#f8faff;border:1px solid #dce7ff;border-radius:15px}.searchbox label{display:block;font-weight:700;margin-bottom:7px}input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font:inherit;min-width:0}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.filter{border:1px solid var(--line);border-radius:20px;padding:6px 10px;background:white;color:#52627a;font-size:12px}.filter.active{background:#eaf1ff;border-color:#b9ceff;color:#1746a2;font-weight:700}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.product{border:1px solid var(--line);border-radius:15px;padding:10px;background:#fff;display:flex;flex-direction:column;min-width:0}.photo{height:142px;border-radius:11px;background:#f7f9fd;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:9px}.photo img{width:100%;height:100%;object-fit:contain;display:block}.no-photo{font-size:12px;color:#8995a8;text-align:center;padding:12px}.product strong{display:block;font-size:14px;line-height:1.35;min-height:38px}.product small{display:block;color:var(--muted);font-size:12px;margin:5px 0 9px}.addbtn,.primary{border:0;border-radius:10px;background:var(--blue);color:white;padding:9px 11px;font-weight:700;font-size:13px;cursor:pointer;margin-top:auto}.add{display:flex;gap:8px;margin:12px 0}.add input{flex:1}.items{display:grid;gap:8px;margin-top:12px}.item{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;padding:9px}.item .thumb{width:48px;height:48px;border-radius:9px;object-fit:contain;background:#f7f9fd;flex:none}.item .meta{flex:1;min-width:0}.item strong{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px}.qty{display:flex;align-items:center;gap:5px}.qty button{width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:#f7f9fd;color:var(--blue);font-weight:700;cursor:pointer}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line);border-radius:20px;padding:7px 11px;background:white;color:#52627a;font-size:13px;cursor:pointer}.tab.active{background:#eaf1ff;border-color:#b9ceff;color:#1746a2;font-weight:700}.store{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}.storehead{display:flex;justify-content:space-between;gap:8px}.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#eaf1ff;color:#1746a2}.total{font-weight:800;font-size:17px;margin-top:7px}.notice{margin-top:12px;padding:11px;border-radius:12px;background:#f2f6ff;color:#405575;font-size:13px}footer{max-width:1000px;margin:auto;padding:0 15px 25px;color:var(--muted);font-size:12px}@media(max-width:720px){main{grid-template-columns:1fr;margin-top:13px}.card{padding:14px}header h1{font-size:25px}.photo{height:130px}}@media(max-width:380px){.results{gap:7px}.product{padding:8px}.photo{height:112px}.product strong{font-size:13px}}
-</style></head><body>
-<header><h1>🛒 Выгодно</h1><p>Выбирайте продукты по настоящим фотографиям упаковок</p></header>
-<main><section class="card"><h2>Каталог товаров</h2><div class="hint">Фото упаковок, точные бренды и фасовки. Ищите и добавляйте в корзину.</div>
-<div class="searchbox"><label for="q">Поиск по каталогу</label><input id="q" type="search" placeholder="Например, Макфа или молоко"><div class="filters" id="filters"></div><div class="results" id="results"></div></div>
-<h2>Моя корзина</h2><div class="hint">Товары добавляются без автоматических замен.</div><div class="add"><input id="manual" placeholder="Добавить свой товар"><button class="primary" id="add">Добавить</button></div><div class="items" id="items"></div></section>
-<aside class="card"><h2>Сравнение магазинов</h2><div class="hint">Показываем только подтверждённые цены и наличие.</div><div class="tabs"><button class="tab active" data-mode="exact">Точные товары</button><button class="tab" data-mode="alternatives">С заменами</button></div>
-<div class="store"><div class="storehead"><b>Пятёрочка</b><span class="tag">Ожидаем цены</span></div><div class="total">Нет подтверждённых данных</div></div><div class="store"><div class="storehead"><b>Магнит</b><span class="tag">Ожидаем цены</span></div><div class="total">Нет подтверждённых данных</div></div><div class="store"><div class="storehead"><b>ВкусВилл</b><span class="tag">Ожидаем цены</span></div><div class="total">Нет подтверждённых данных</div></div>
-<div class="notice" id="notice">Цены и наличие пока не подключены. Фотографии показывают упаковку товара; перед покупкой сверяйте фасовку и вариант.</div></aside></main>
-<footer>Ранняя бета. Фото загружаются с сайтов товарных каталогов. Изображения могут обновляться производителем; права на изображения принадлежат их владельцам. Для остальных товаров фотографии добавим после проверки точного SKU.</footer>
+:root{--blue:#2563eb;--ink:#17243b;--muted:#718096;--bg:#f4f7fc;--line:#e4eaf3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:linear-gradient(125deg,#1746a2,#3984f6);color:#fff;padding:22px 18px}header h1,header p{max-width:1000px;margin:0 auto}header h1{font-size:27px}header p{opacity:.92}
+main{max-width:1000px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:1.2fr .8fr;gap:15px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 8px 26px #18345b0a}
+h2{font-size:19px;margin:0 0 4px}.hint{font-size:13px;color:var(--muted)}
+.searchbox{margin:13px 0;padding:12px;background:#f8faff;border:1px solid #dce7ff;border-radius:15px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font:inherit}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.filter,.tab{border:1px solid var(--line);border-radius:20px;padding:6px 10px;background:white;color:#52627a;font-size:12px}
+.filter.active,.tab.active{background:#eaf1ff;border-color:#b9ceff;color:#1746a2;font-weight:700}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.product{border:1px solid var(--line);border-radius:15px;padding:10px;background:#fff;display:flex;flex-direction:column;min-width:0}
+.photo{height:142px;border-radius:11px;background:#f7f9fd;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:9px}
+.photo img{width:100%;height:100%;object-fit:contain;display:block}.no-photo{font-size:12px;color:#8995a8;text-align:center;padding:12px}
+.product strong{font-size:14px;line-height:1.35;min-height:38px}.product small{color:var(--muted);font-size:12px;margin:5px 0 9px}
+.addbtn,.primary{border:0;border-radius:10px;background:var(--blue);color:white;padding:9px 11px;font-weight:700;font-size:13px;cursor:pointer;margin-top:auto}
+.add{display:flex;gap:8px;margin:12px 0}.add input{flex:1;min-width:0}
+.items{display:grid;gap:8px;margin-top:12px}.item{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;padding:9px}
+.thumb{width:48px;height:48px;border-radius:9px;object-fit:contain;background:#f7f9fd;flex:none}.meta{flex:1;min-width:0}.meta strong{display:block;font-size:13px}.meta small{color:var(--muted);font-size:11px}
+.qty{display:flex;align-items:center;gap:5px}.qty button{width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:#f7f9fd;color:var(--blue);font-weight:700}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.store{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}
+.storehead{display:flex;justify-content:space-between;gap:8px}.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#eaf1ff;color:#1746a2}
+.total{font-weight:800;font-size:16px;margin-top:7px}.notice{margin-top:12px;padding:11px;border-radius:12px;background:#f2f6ff;color:#405575;font-size:13px}
+footer{max-width:1000px;margin:auto;padding:0 15px 25px;color:var(--muted);font-size:12px}
+@media(max-width:720px){main{grid-template-columns:1fr;margin-top:13px}.card{padding:14px}header h1{font-size:25px}.photo{height:130px}}
+@media(max-width:380px){.results{gap:7px}.product{padding:8px}.photo{height:112px}}
+</style></head>
+<body>
+<header><h1>🛒 Выгодно</h1><p>Выбирайте конкретные продукты и бренды — сравнение магазинов подключим по подтверждённым данным</p></header>
+<main>
+<section class="card">
+<h2>Каталог товаров</h2><div class="hint">Каталог расширяется: разные бренды, производители и фасовки — отдельными карточками.</div>
+<div class="searchbox"><input id="q" type="search" placeholder="Поиск: бренд, товар или фасовка"><div class="filters" id="filters"></div><div class="results" id="results"></div></div>
+<h2>Моя корзина</h2><div class="hint">Добавляйте точные товары. Автоматических замен нет.</div>
+<div class="add"><input id="manual" placeholder="Добавить свой товар"><button class="primary" id="add">Добавить</button></div><div class="items" id="items"></div>
+</section>
+<aside class="card"><h2>Сравнение магазинов</h2><div class="hint">Санкт-Петербург · тестовая версия</div>
+<div class="tabs"><button class="tab active" data-mode="exact">Точные товары</button><button class="tab" data-mode="alternatives">С заменами</button></div>
+<div class="store"><div class="storehead"><b>Пятёрочка</b><span class="tag">Ожидаем цены</span></div><div class="total">Нет подтверждённых данных</div></div>
+<div class="store"><div class="storehead"><b>Магнит</b><span class="tag">Ожидаем цены</span></div><div class="total">Нет подтверждённых данных</div></div>
+<div class="store"><div class="storehead"><b>ВкусВилл</b><span class="tag">Ожидаем цены</span></div><div class="total">Нет подтверждённых данных</div></div>
+<div class="notice" id="notice">Цены и наличие пока не подключены. Фото относятся к конкретным карточкам; наличие в ближайшем филиале нужно проверять отдельно.</div>
+</aside></main>
+<footer>Ранняя бета. Фото загружаются с сайтов товарных каталогов и производителей; права на изображения принадлежат их владельцам. Если фотография не подтверждена для конкретного SKU, показываем заглушку.</footer>
 <script>
 const catalog=[
 {name:"Макароны Makfa спагетти №16",brand:"Макфа",pack:"450 г",cat:"Макароны",img:"https://tsx.x5static.net/i/800x800-fit/xdelivery/files/59/39/b67d57604d4e657a8390b03ed399.jpg"},
 {name:"Молоко Простоквашино 3,2%",brand:"Простоквашино",pack:"1 л",cat:"Молоко",img:"https://yastatic.net/avatars/get-grocery-goods/2756334/c3fe6e72-f989-4aaa-9df2-2bee8d809969/600x600?webp=true"},
 {name:"Яйцо куриное Красная цена С1",brand:"Красная цена",pack:"10 шт.",cat:"Яйца",img:"https://imgproxy.kuper.ru/imgproxy/size-500-500/czM6Ly9zYi1vYnMtcHJvZC1jb250ZW50LWltYWdlczAxL3Byb2R1Y3RzLzIwMzI3MTczL29yaWdpbmFsLzEvMjAyNi0wNS0xNCUyMDE1JTNBNDclM0E0OC4yOTk2NjklMkIwMCUzQTAwLzIwMzI3MTczXzEuanBn.jpg"},
 {name:"Масло сливочное Светаево 82,5%",brand:"Светаево",pack:"180 г",cat:"Масло",img:"https://chizhikmagazin.ru/image/cache/catalog/photo/596684293-catch1000340-500x500.png"},
-{name:"Сыр Российский",brand:"Разные марки",pack:"200 г",cat:"Сыр",img:""},{name:"Рис круглозёрный",brand:"Разные марки",pack:"900 г",cat:"Крупы",img:""},{name:"Сахар-песок",brand:"Разные марки",pack:"1 кг",cat:"Бакалея",img:""},{name:"Чай чёрный",brand:"Разные марки",pack:"25 пакетиков",cat:"Чай",img:""},{name:"Макароны Макфа перья",brand:"Макфа",pack:"450 г",cat:"Макароны",img:""},{name:"Макароны Макфа витки",brand:"Макфа",pack:"450 г",cat:"Макароны",img:""},{name:"Молоко Домик в деревне 2,5%",brand:"Домик в деревне",pack:"1 л",cat:"Молоко",img:""}];
+{name:"Сыр Российский Сырзавод №1",brand:"Сырзавод №1",pack:"200 г",cat:"Сыр",img:"https://static.tildacdn.com/tild3365-3733-4263-b437-366666653238/_.png"},
+{name:"Рис круглозёрный Щедрый год",brand:"Щедрый год",pack:"900 г",cat:"Крупы",img:"https://chizhikmagazin.ru/image/cache/catalog/photo/966082512-catch1001290-500x500.jpg"},
+{name:"Филе цыплёнка Куриная Ферма",brand:"Куриная Ферма",pack:"около 1 кг",cat:"Мясо и птица",img:"https://imgproxy.kuper.ru/imgproxy/size-500-500/czM6Ly9jb250ZW50LWltYWdlcy1wcm9kL3Byb2R1Y3RzLzc4MTk5OS9vcmlnaW5hbC8xLzIwMjItMDgtMjNUMDglM0EwNSUzQTMzLjIyODAwMCUyQjAwJTNBMDAvNzgxOTk5XzEuanBn.jpg"},
+{name:"Чай чёрный Майский Отборный",brand:"Майский",pack:"25 пакетиков × 2 г",cat:"Чай",img:"https://www.barista-ltd.ru/components/com_jshopping/files/img_products/MayTea_Selected_25x2_102346_01.jpg"},
+{name:"Хлеб белый",brand:"Разные бренды",pack:"батон",cat:"Хлеб",img:""},
+{name:"Сыр Российский",brand:"Разные бренды",pack:"200 г",cat:"Сыр",img:""},
+{name:"Картофель",brand:"Разные производители",pack:"1 кг",cat:"Овощи",img:""},
+{name:"Помидоры",brand:"Разные производители",pack:"1 кг",cat:"Овощи",img:""},
+{name:"Огурцы",brand:"Разные производители",pack:"1 кг",cat:"Овощи",img:""},
+{name:"Бананы",brand:"Разные производители",pack:"1 кг",cat:"Фрукты",img:""},
+{name:"Яблоки",brand:"Разные производители",pack:"1 кг",cat:"Фрукты",img:""},
+{name:"Сахар-песок",brand:"Разные бренды",pack:"1 кг",cat:"Бакалея",img:""},
+{name:"Макароны Макфа перья",brand:"Макфа",pack:"450 г",cat:"Макароны",img:""},
+{name:"Макароны Макфа витки",brand:"Макфа",pack:"450 г",cat:"Макароны",img:""}
+];
 let basket=[],category="Все";const cats=["Все",...new Set(catalog.map(p=>p.cat))],q=document.getElementById("q");
 function drawFilters(){let f=document.getElementById("filters");f.innerHTML="";cats.forEach(c=>{let b=document.createElement("button");b.className="filter"+(category===c?" active":"");b.textContent=c;b.onclick=()=>{category=c;drawFilters();drawResults()};f.append(b)})}
 function drawResults(){let term=q.value.trim().toLocaleLowerCase("ru"),found=catalog.filter(p=>(category==="Все"||p.cat===category)&&(!term||(p.name+" "+p.brand+" "+p.pack+" "+p.cat).toLocaleLowerCase("ru").includes(term)));let root=document.getElementById("results");root.innerHTML="";if(!found.length){root.innerHTML='<div class="hint">Ничего не найдено.</div>';return}found.forEach(p=>{let card=document.createElement("div");card.className="product";let photo=document.createElement("div");photo.className="photo";if(p.img){let img=document.createElement("img");img.src=p.img;img.alt=p.name;img.loading="lazy";img.onerror=()=>{photo.innerHTML='<div class="no-photo">Фото временно недоступно</div>'};photo.append(img)}else photo.innerHTML='<div class="no-photo">Фото этой упаковки<br>добавим после проверки</div>';let title=document.createElement("strong");title.textContent=p.name;let small=document.createElement("small");small.textContent=p.brand+" · "+p.pack+" · "+p.cat;let btn=document.createElement("button");btn.className="addbtn";btn.textContent="В корзину";btn.onclick=()=>{let x=basket.find(x=>x.name===p.name);if(x)x.qty++;else basket.push({...p,id:Date.now(),qty:1});drawBasket();btn.textContent="Добавлено ✓"};card.append(photo,title,small,btn);root.append(card)})}
